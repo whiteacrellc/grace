@@ -240,7 +240,7 @@ namespace grace
                         string cname = addCollectionTextBox.Text.Trim();
                         if (DataBase.AddCollectionRow(graceEntity.ID, cname)) {
                             updateGrace = true;
-                            Globals.GetInstance().CollectionDirty = true;
+                            Globals.GetInstance().LastCollectionRefresh = DateTime.Now;
                             DataBase.UpdateArrangementWithNewCollection(cname);
                         }
                     }
@@ -280,7 +280,7 @@ namespace grace
                     {
                         brandAdded = true;
                         brand = addBrandTextBox.Text.Trim();
-                        Globals.GetInstance().CollectionDirty = true;
+                        Globals.GetInstance().LastCollectionRefresh = DateTime.Now;
                     }
                     if (!string.IsNullOrEmpty(brand))
                     {
@@ -360,8 +360,8 @@ namespace grace
                 if (updateGrace)
                 {
                     UpdateGraceTable(graceEntity);
-                    Globals.GetInstance().GraceDataDirty = true;
-                    Globals.GetInstance().CheckOutDataDirty = true;
+                    Globals.GetInstance().LastCheckOutDataRefresh = DateTime.Now;
+                    Globals.GetInstance().LastGraceDataRefresh = DateTime.Now;
                 }
                 if (brandAdded)
                 {
@@ -400,8 +400,8 @@ namespace grace
 
                     }
                     DataBase.AddTotal(newTotal, grace.ID);
-                    Globals.GetInstance().GraceDataDirty = true;
-                    Globals.GetInstance().CheckOutDataDirty = true;
+                    Globals.GetInstance().LastGraceDataRefresh = DateTime.Now;
+                    Globals.GetInstance().LastCheckOutDataRefresh = DateTime.Now;
                 }
             }
             catch (Exception ex)
@@ -473,7 +473,7 @@ namespace grace
             if (addBrandTextBox.Text != string.Empty) {
                 brand = addBrandTextBox.Text.Trim();
                 updateBrandDropdown = true;
-                Globals.GetInstance().CollectionDirty = true;
+                Globals.GetInstance().LastCollectionRefresh = DateTime.Now;
             }
             if (!string.IsNullOrEmpty(brand))
             {
@@ -589,8 +589,9 @@ namespace grace
             if (updateCollection)
             {
                 string cName = addCollectionTextBox.Text.Trim();
+                Globals.GetInstance().LastCollectionRefresh = DateTime.Now;
                 DataBase.AddCollectionRow(graceId, cName);
-                Globals.GetInstance().CollectionDirty = true;
+                Globals.GetInstance().LastCollectionRefresh = DateTime.Now;
                 DataBase.UpdateArrangementWithNewCollection(cName);
             }
 
@@ -598,9 +599,8 @@ namespace grace
             {
                 brandComboBox.Items.Add(brand);
             }
-
-            Globals.GetInstance().GraceDataDirty = true;
-            Globals.GetInstance().CheckOutDataDirty = true;
+            Globals.GetInstance().LastGraceDataRefresh = DateTime.Now;
+            Globals.GetInstance().LastCheckOutDataRefresh = DateTime.Now;
 
             return ret;
         }
@@ -635,10 +635,7 @@ namespace grace
                 context.Graces.Remove(graceEntity);
                 context.SaveChanges();
                 // Mark all related tabs as dirty so they refresh
-                Globals.GetInstance().CollectionDirty = true;
-                Globals.GetInstance().GraceDataDirty = true;
-                Globals.GetInstance().CheckOutDataDirty = true;
-                Globals.GetInstance().CheckInDataDirty = true;
+                Globals.GetInstance().MarkAllDataDirty();
             }
             DialogResult = DialogResult.OK;
             Close();
@@ -716,7 +713,7 @@ namespace grace
                 addCollectionLabel, 0, -30, 2000);
         }
 
-        private void addCollectionTextBox_TextChanged(object sender, EventArgs e)
+        private void addCollectionTextBox_TextChanged(object? sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(addCollectionTextBox.Text))
             {

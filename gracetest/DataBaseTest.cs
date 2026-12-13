@@ -220,6 +220,7 @@ namespace gracetest
             foreach (DataRowView row in filteredView)
             {
                 var barcode = row["BarCode"].ToString();
+                Assert.IsNotNull(barcode);
                 Assert.IsTrue(barcode.Contains("00000005"));
             }
         }
@@ -477,6 +478,7 @@ namespace gracetest
             CreateTestData();
 
             var exists = DataBase.CheckCollectionExists("Collection0");
+            Assert.IsTrue(DataBase.CheckCollectionExists("cOLLECTION0"), "Match should ignore case");
             Assert.IsTrue(exists);
 
             var notExists = DataBase.CheckCollectionExists("NonExistentCollection");
@@ -534,6 +536,7 @@ namespace gracetest
             foreach (DataRowView row in filteredView)
             {
                 var sku = row["Sku"].ToString();
+                Assert.IsNotNull(sku);
                 Assert.IsTrue(sku.Contains("SKU0001"));
             }
         }

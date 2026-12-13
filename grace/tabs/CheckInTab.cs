@@ -205,11 +205,7 @@ namespace grace.tabs
         private async void CheckInTabPage_Enter(object? sender, EventArgs e)
         {
             // Only reload if data has changed or this is the first load
-            if (Globals.GetInstance().CheckInDataDirty || dataTable == null || dataTable.Rows.Count == 0)
-            {
-                await InitializeDataGridViewAsync();
-                Globals.GetInstance().CheckInDataDirty = false;
-            }
+            await InitializeDataGridViewAsync();
         }
 
         // Only allow positive integers in the text box
@@ -325,8 +321,8 @@ namespace grace.tabs
                     ApplyChangesBatched(changesToApply);
 
                     // Mark related data as dirty for other tabs
-                    Globals.GetInstance().GraceDataDirty = true;
-                    Globals.GetInstance().CheckOutDataDirty = true;
+                    Globals.GetInstance().LastGraceDataRefresh = DateTime.Now;
+                    Globals.GetInstance().LastCheckOutDataRefresh = DateTime.Now;
 
                     LoadDataGrid();
                 }

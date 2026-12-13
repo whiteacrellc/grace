@@ -1334,7 +1334,6 @@ namespace grace
         // internal Label pickUserLabel; // Removed
         private ToolStripMenuItem viewToolStripMenuItem;
         internal ToolStripMenuItem setInventoryFontSizeToolStripMenuItem;
-        private ToolStripMenuItem logoutToolStripMenuItem;
         private Label scanBarcodeLabel;
         internal TextBox filterBarcodeTextBox;
         private ToolTip reportToolTip;
@@ -1342,7 +1341,6 @@ namespace grace
         internal ToolStripMenuItem saveInventoryReportToolStripMenuItem;
         private TabPage reportPage;
         public DataGridView reportGridView;
-        private DateTimePicker dateTimePicker2;
         public Button refreshButton;
         private Label filterLable;
         public TextBox reportFilterTextBox;

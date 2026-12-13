@@ -69,16 +69,9 @@ namespace grace.tabs
 
         private void CollectionTab_Enter(object? sender, EventArgs e)
         {
-            if (Globals.GetInstance().CollectionDirty)
-            {
-                BuildCollectionInfo();
-                Globals.GetInstance().CollectionDirty = false;
-            }
-            else if (Globals.GetInstance().GraceDataDirty)
-            {
-                RefreshDataFromDatabase();
-                Globals.GetInstance().GraceDataDirty = false;
-            }
+         
+            BuildCollectionInfo();
+            RefreshDataFromDatabase();
             colReportComboBox.SelectedIndex = -1;
             RefreshData();
             BindDataSource();

@@ -890,7 +890,7 @@ namespace grace
         {
             using var context = new GraceDbContext();
             bool rowExists = context.Collections
-              .Any(c => c.Name.ToLower() == name.ToLower());
+              .Any(c => EF.Functions.Collate(c.Name, "NOCASE") == name);
             return rowExists;
         }
 

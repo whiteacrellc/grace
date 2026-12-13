@@ -23,7 +23,7 @@ namespace grace.tabs
         private Label currentCollectionLabel;
         private StatusStrip statusStrip;
         private Button renameArrangmentButton;
-        private readonly string currentUser = Globals.GetInstance().CurrentUser;
+        private readonly string currentUser = Globals.GetInstance().CurrentUser ?? "System";
         private Button printButton;
         private TabPage arrangementPage;
         internal ArrangementTab(Vivian v)
@@ -400,7 +400,7 @@ namespace grace.tabs
                 }
             }
         }
-        private void TxtKeyPressHandler(object sender, KeyPressEventArgs e)
+        private void TxtKeyPressHandler(object? sender, KeyPressEventArgs e)
         {
             // Allow digits (0-9)
             // Allow the Backspace key (ASCII 8)

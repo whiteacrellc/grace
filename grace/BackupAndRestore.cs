@@ -22,7 +22,7 @@ namespace grace
     {
         private readonly string connectionString;
         private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-        private readonly Mutex _mutex = new(false, "Backup_Mutex");
+        private static readonly Mutex _mutex = new(false, "Backup_Mutex");
 
 
         public BackupAndRestore()
