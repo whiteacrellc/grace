@@ -19,7 +19,7 @@ namespace grace.dialogs
 {
     public partial class AddArrangementDialog : Form
     {
-        string currentUser = Globals.GetInstance().CurrentUser;
+        string currentUser = Globals.GetInstance().CurrentUser ?? "System";
         private List<string> collectionNames = [];
 
         public AddArrangementDialog()

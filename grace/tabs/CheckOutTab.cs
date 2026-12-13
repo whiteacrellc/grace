@@ -24,7 +24,6 @@ namespace grace.tabs
         private TextBox checkOutSearchTextBox;
         private TextBox textBoxBarCode;
         private Button coResetButton;
-        private CheckBox autoOpenCheckBox;
         private string scannedBarcode = string.Empty;
         private TabPage checkOutTabPage;
         private DataTable dataTable;
@@ -48,8 +47,6 @@ namespace grace.tabs
             textBoxBarCode.KeyPress += TextBoxBarcode_KeyPress;
             coResetButton.Click += CoResetButton_Click;
             checkOutDataGrid.CellMouseDoubleClick += CheckOutDataGrid_CellMouseDoubleClick;
-            //autoOpenCheckBox.CheckedChanged += AutoOpenCheckBox_CheckedChanged;
-            //autoOpenCheckBox.Checked = Globals.GetInstance().BarCodeAutoOpen;
             checkOutTabPage.Enter += CheckOutTabPage_Enter;
             // Set row height and font
             SetDataGridViewStyle();
@@ -85,10 +82,10 @@ namespace grace.tabs
         private async void CheckOutTabPage_Enter(object? sender, EventArgs e)
         {
             // Only reload if data has changed or this is the first load
-            if (Globals.GetInstance().CheckOutDataDirty || dataTable == null || dataTable.Rows.Count == 0)
+            if (Globals.GetInstance().LastCheckOutDataRefresh < DateTime.Now || dataTable == null || dataTable.Rows.Count == 0)
             {
                 await InitializeDataGridViewAsync();
-                Globals.GetInstance().CheckOutDataDirty = false;
+                Globals.GetInstance().LastCheckOutDataRefresh = DateTime.MaxValue; // Update the last refresh time to prevent unnecessary reloads
             }
         }
 
@@ -246,18 +243,6 @@ namespace grace.tabs
             }
         }
 
-        private void AutoOpenCheckBox_CheckedChanged(object? sender, EventArgs e)
-        {
-            // Callback function to handle checkbox state change
-            if (autoOpenCheckBox.Checked)
-            {
-                Globals.GetInstance().BarCodeAutoOpen = true;
-            }
-            else
-            {
-                Globals.GetInstance().BarCodeAutoOpen = false;
-            }
-        }
 
 
     }

@@ -19,18 +19,19 @@ namespace grace
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         private static Globals instance;
 
-        public string CurrentUser { get; set; }
-        public bool CollectionDirty { get; set; }
-        public bool GraceDataDirty { get; set; }
-        public bool CheckOutDataDirty { get; set; }
-        public bool CheckInDataDirty { get; set; }
+        public string? CurrentUser { get; set; }
+
+        public DateTime LastCollectionRefresh { get; set; }
+        public DateTime LastGraceDataRefresh { get; set; }
+        public DateTime LastCheckOutDataRefresh { get; set; }
+        public DateTime LastCheckInDataRefresh { get; set; }
 
         private Globals()
         {
-            CollectionDirty = false;
-            GraceDataDirty = false;
-            CheckOutDataDirty = false;
-            CheckInDataDirty = false;
+            LastCollectionRefresh = DateTime.MinValue;
+            LastGraceDataRefresh = DateTime.MinValue;
+            LastCheckOutDataRefresh = DateTime.MinValue;
+            LastCheckInDataRefresh = DateTime.MinValue;
         }
 
         /// <summary>
@@ -39,10 +40,10 @@ namespace grace
         /// </summary>
         public void MarkAllDataDirty()
         {
-            CollectionDirty = true;
-            GraceDataDirty = true;
-            CheckOutDataDirty = true;
-            CheckInDataDirty = true;
+            LastCollectionRefresh = DateTime.MinValue;
+            LastGraceDataRefresh = DateTime.MinValue;
+            LastCheckOutDataRefresh = DateTime.MinValue;
+            LastCheckInDataRefresh = DateTime.MinValue;
         }
         public static Globals GetInstance()
         {

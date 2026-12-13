@@ -204,9 +204,9 @@ namespace grace
                     {
                         string collectionName = collectionNames[i];
 
-                        if (collections.ContainsKey(collectionName) && collections[collectionName].HasValue)
+                        if (collections.TryGetValue(collectionName, out var total) && total.HasValue)
                         {
-                            worksheet.Cells[currentRow, colOffset].Value = collections[collectionName].Value;
+                            worksheet.Cells[currentRow, colOffset].Value = total.Value;
                         }
                         else
                         {

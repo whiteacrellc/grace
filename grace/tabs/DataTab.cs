@@ -152,10 +152,10 @@ namespace grace.tabs
         {
             filterSkuTextBox.Clear();
             // Only reload if data has changed or this is the first load
-            if (Globals.GetInstance().GraceDataDirty || dataTable.Rows.Count == 0)
+            if (dataTable.Rows.Count == 0)
             {
                 await BindDataSourceAsync(true);
-                Globals.GetInstance().GraceDataDirty = false;
+                Globals.GetInstance().LastGraceDataRefresh = DateTime.MaxValue;
             }
         }
 
