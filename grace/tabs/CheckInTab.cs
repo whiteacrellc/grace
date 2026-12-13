@@ -205,10 +205,7 @@ namespace grace.tabs
         private async void CheckInTabPage_Enter(object? sender, EventArgs e)
         {
             // Only reload if data has changed or this is the first load
-            if (dataTable == null || dataTable.Rows.Count == 0)
-            {
-                await InitializeDataGridViewAsync();
-            }
+            await InitializeDataGridViewAsync();
         }
 
         // Only allow positive integers in the text box

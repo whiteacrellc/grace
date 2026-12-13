@@ -93,9 +93,10 @@ namespace grace
 
             foreach (var arrangement in arrangements)
             {
-                if (!arrangementData.ContainsKey(arrangement.Name))
+                if (!arrangementData.TryGetValue(arrangement.Name, out var totalsByCollection))
                 {
-                    arrangementData[arrangement.Name] = new Dictionary<string, int?>();
+                    totalsByCollection = new Dictionary<string, int?>();
+                    arrangementData[arrangement.Name] = totalsByCollection;
                 }
 
                 // Get the latest total for this arrangement in its collection
@@ -104,14 +105,7 @@ namespace grace
                     .OrderByDescending(at => at.LastUpdated)
                     .FirstOrDefault();
 
-                if (latestTotal != null)
-                {
-                    arrangementData[arrangement.Name][arrangement.CollectionName] = latestTotal.CurrentTotal;
-                }
-                else
-                {
-                    arrangementData[arrangement.Name][arrangement.CollectionName] = null;
-                }
+                totalsByCollection[arrangement.CollectionName] = latestTotal?.CurrentTotal;
             }
 
             return arrangementData;

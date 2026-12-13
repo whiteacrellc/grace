@@ -18,7 +18,7 @@
                 return str; // Return empty string if input is null or empty
             }
 
-            if (str.StartsWith("0") && str.Length > 1)
+            if (str.StartsWith('0') && str.Length > 1)
             {
                 return str.Substring(1);
             }

@@ -20,6 +20,9 @@ using System.IO;
 
 namespace grace
 {
+    // DataTable holds no unmanaged resources and is handed out to callers, so it is not disposed here.
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA1001:Types that own disposable fields should be disposable",
+        Justification = "DataTable does not need disposal")]
     public class Report
     {
         private int currentRow;

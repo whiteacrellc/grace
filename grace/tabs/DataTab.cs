@@ -152,11 +152,8 @@ namespace grace.tabs
         {
             filterSkuTextBox.Clear();
             // Only reload if data has changed or this is the first load
-            if (dataTable.Rows.Count == 0)
-            {
-                await BindDataSourceAsync(true);
-                Globals.GetInstance().LastGraceDataRefresh = DateTime.MaxValue;
-            }
+            await BindDataSourceAsync(true);
+            Globals.GetInstance().LastGraceDataRefresh = DateTime.MaxValue;
         }
 
         internal void RefreshData(bool refresh = false)

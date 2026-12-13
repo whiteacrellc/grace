@@ -44,14 +44,12 @@ namespace gracetest
         public void Test_CreateLoadTable()
         {
 
-            try
-            {
-                DataGridLoader.LoadBindingTable();
-            }
-            catch (Exception ex)
-            {
-                Assert.Fail(ex.Message);
-            }
+            var table = DataGridLoader.GetData();
+
+            Assert.IsNotNull(table);
+            Assert.IsTrue(table.Columns.Contains("Sku"));
+            Assert.IsTrue(table.Columns.Contains("Total"));
+            Assert.IsTrue(table.Columns.Contains("GraceId"));
 
         }
 

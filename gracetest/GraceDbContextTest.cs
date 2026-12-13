@@ -164,7 +164,7 @@ namespace gracetest
         {
             var grace = new Grace
             {
-                Sku = null, // Required field
+                Sku = null!, // Required field
                 Description = "Test",
                 Brand = "Test"
             };
@@ -394,7 +394,7 @@ namespace gracetest
         {
             var user = new User
             {
-                Username = null, // Required
+                Username = null!, // Required
                 Password = "password",
                 Admin = false
             };
@@ -569,7 +569,7 @@ namespace gracetest
         {
             var pref = new Prefs
             {
-                Name = null, // Required
+                Name = null!, // Required
                 Value = "Value"
             };
             context.PrefsDb.Add(pref);
